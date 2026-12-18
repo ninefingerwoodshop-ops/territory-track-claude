@@ -22,6 +22,6 @@ before you apply them.
 3. Install **territory-track**, then connect Territory Track and sign in. Turn on
    "Allow changes" and "Allow sensitive actions with confirmation".
 
-In Claude Code: `claude plugin marketplace add ninefingerwoodshop-ops/territory-track-claude`.
+In Claude Code: `/plugin install territory-track --marketplace ninefingerwoodshop-ops/territory-track-claude`
 
 You need a Territory Track account: https://www.territorytrack.com
