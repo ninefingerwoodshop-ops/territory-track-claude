@@ -21,11 +21,20 @@ before you apply them.
 
 ## Add it to Claude
 
-1. In Claude, open **Plugins**, choose **Add**, then **Add marketplace**.
-2. Paste `ninefingerwoodshop-ops/territory-track-claude`.
-3. Install **territory-track**, then connect Territory Track and sign in. Turn on
-   "Allow changes" and "Allow sensitive actions with confirmation".
+In the Claude app on the web or on your computer:
+
+1. Open **Customize**, then **Plugins**.
+2. Choose **Add**, then **Add marketplace**, and enter `ninefingerwoodshop-ops/territory-track-claude`.
+3. Choose **territory-track**, then **Add**.
+4. Open the plugin, and under **Connectors** connect Territory Track and sign in. Turn on
+   "Allow changes" and "Allow sensitive actions with confirmation" on the Territory Track page.
+
+Once it is added on the web or your computer, it is there in the Claude app on your phone too.
 
 In Claude Code: `/plugin install territory-track --marketplace ninefingerwoodshop-ops/territory-track-claude`
+
+## For developers
+
+`python3 -m unittest discover tests` runs the tests for the scripts the skills use.
 
 You need a Territory Track account: https://www.territorytrack.com

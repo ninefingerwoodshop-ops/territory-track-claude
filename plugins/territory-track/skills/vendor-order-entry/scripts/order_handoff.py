@@ -13,8 +13,13 @@ other line is listed to enter by hand, with the reason. A line is never dropped 
 """
 import csv
 import json
+import os
 import re
 import sys
+
+# What each run writes, so an earlier run's file never passes for this one's.
+OUTPUTS = {'repspark': ['repspark-paste.txt'], 'nuorder': ['nuorder-order.xlsx', 'nuorder-order.csv'],
+           'list': ['order-lines.xlsx', 'order-lines.csv']}
 
 REASONS = {
     'no-upc': 'no UPC',
@@ -139,6 +144,9 @@ def main(path, platform):
         sys.exit('This order has no lines with a quantity.')
     units = sum(q for _, q in lines)
     hand = []
+    for stale in OUTPUTS.get(platform, []):
+        if os.path.exists(stale):
+            os.remove(stale)
 
     if platform == 'repspark':
         rows, hand = repspark(lines)
@@ -171,7 +179,7 @@ def main(path, platform):
 
     print(f'The order has {len(lines)} lines and {units} units in all.')
     if hand:
-        print(f'ENTER BY HAND ({len(hand)} lines, {sum(h["quantity"] for h in hand)} units): these are NOT in the file.')
+        print(f'ENTER BY HAND ({len(hand)} lines, {sum(h["quantity"] for h in hand)} units): these lines are in no file.')
         for h in hand:
             what = ' / '.join(p for p in (h['sku'], h['name'], h['size'], h['color']) if p)
             print(f'  {h["quantity"]} x {what}: {REASONS[h["reason"]]}')

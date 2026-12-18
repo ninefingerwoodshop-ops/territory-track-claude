@@ -18,9 +18,13 @@ tell the rep to import the file in Territory Track under Vendor statements, then
 
 ## 1. Send the vendor's own file
 
+Territory Track reads text reports, CSV, PDF and Excel files. A photo, a screenshot or any
+other picture is never read: skip sending it and go to step 2 once you have the brand.
+
 1. Find the vendor's brand with the brand list. If no brand clearly matches the vendor,
    ask the rep which it is. Never guess. The name on the file or the email is often the
-   parent company or a person, not the brand.
+   parent company or a person, not the brand. When the name printed on the statement is
+   not the brand's, say so in your summary, with both names.
 2. Ask for an upload link for a statement file, for that brand.
 3. Send the original file, unchanged: run the command the link gives you, or, if you
    cannot run commands, give the rep the link's page to choose the file on, then check
@@ -48,7 +52,11 @@ total sales, if printed).
 Lines are signed. A credit memo or return is negative, even where the vendor prints it in
 brackets or with a trailing minus. Do not round. Do not add a line the vendor did not
 print, and do not leave one out because it looks odd: a bonus, deduction or adjustment is
-a line too. If you cannot read a figure for certain, do not guess. Ask the rep.
+a line too.
+
+The check in step 3 proves the amounts and nothing else. An invoice number, an account
+number or a name you misread still passes it. If you cannot read any of them for certain,
+do not guess: ask the rep, or tell them exactly which ones to check.
 
 Write `statement.csv`, with one heading row, then the lines, then one total row. Use these
 headings, in this order, and leave out any column the vendor does not print:
@@ -72,8 +80,14 @@ headings, in this order, and leave out any column the vendor does not print:
 | Rep code | only when the statement covers more than one rep |
 
 Every line needs Commission (or Sales, for a report that prints no commission), and at
-least one of Client number, Client, Invoice # or Order #. Where the vendor prints both a
-bill-to and a ship-to name, use the one beside the account number.
+least one of Client number, Client, Invoice # or Order #.
+
+- Two names on a line (a bill-to and a ship-to, or a buyer and a club): use the one beside
+  the account number, and tell the rep the other name where they differ.
+- A rate printed once for a group of lines ("Devon Holden - 10%") goes on each line of
+  that group. Leave the column out when the vendor prints no rate at all.
+- The statement's period is not a column. Territory Track works it out from the invoice
+  dates, so say the period the vendor printed in your summary.
 
 The last row is the vendor's printed total: `Total` in the first column, the printed
 figures under Sales and Commission, every other cell empty. Copy the vendor's figure
@@ -84,10 +98,11 @@ file: a file covering two months becomes two files.
 
 ## 3. Check the clean file, then get it in
 
-Run:
+Run the checker that sits beside this file, in this skill's `scripts` folder (use `python`
+if there is no `python3`):
 
 ```
-python scripts/check_statement.py statement.csv
+python3 <this skill's folder>/scripts/check_statement.py statement.csv
 ```
 
 It checks the headings, that every line can be filed, and that the lines add up to the
@@ -118,7 +133,9 @@ If no file can be sent and the statement has more than 25 lines, give the rep
 ## 4. Save
 
 Save the held file. It is saved as draft statements, and only after the rep approves it
-in Territory Track. Say it is waiting for their approval, never that it is saved. A
+in Territory Track: the first save answers with a review link. Give the rep that link,
+say it is waiting for their approval, never that it is saved, and finish the save only
+after they say they approved. A
 statement that was imported before is left out; say so.
 
 ## 5. Tell the rep
@@ -126,8 +143,9 @@ statement that was imported before is left out; say so.
 Start with one or two sentences: the vendor and month, how many lines, the commission
 total, and that it ties to the vendor's printed total.
 
-Then lay out the detail the way this rep likes it. If the connector can tell you how the
-rep wants statements summarized, ask it for this vendor and follow the answer:
+Then lay out the detail the way this rep likes it. If the connector has a way to read how
+the rep wants statements summarized, ask it for this vendor and follow the answer; if it
+has none, use by client:
 
 - **by client** (also the way to use when nothing is saved): a total per client, biggest
   first.
@@ -137,8 +155,10 @@ rep wants statements summarized, ask it for this vendor and follow the answer:
 
 Use only figures Territory Track read or you checked. If the rep says how they want
 statements shown ("exceptions first", "always by invoice for this vendor"), save it, for
-that vendor or for all of them as they said, and say you will remember it. Never ask for
-it unprompted, and never treat a saved layout as a reason to save a statement.
+that vendor or for all of them as they said, and say you will remember it; if the
+connector cannot save it, follow it for this chat and say it will not be remembered. Never ask for
+it unprompted, and never treat a saved layout as a reason to save a statement. A rep who
+chose short answers gets the opening sentences and an offer of the detail, not the list.
 
 Name the clients the statement names
 that Territory Track could not match to a client, and offer to link each to its client
