@@ -120,5 +120,69 @@ class CheckStatement(unittest.TestCase):
         self.assertEqual([l.split('|')[1].strip() for l in table], checker.HEADINGS)
 
 
+products = load('catalog-upload', 'check_products')
+leads = load('trade-show-leads', 'lead_batches')
+
+
+class CheckProducts(unittest.TestCase):
+    HEAD = 'SKU,Name,Wholesale price,Retail price,Minimum,Case pack,UPC,Image'
+
+    def check(self, rows):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'products.csv')
+            Path(path).write_text('\n'.join(rows) + '\n', encoding='utf-8')
+            return products.check(path)
+
+    def test_a_clean_price_list_passes(self):
+        self.assertEqual(self.check([self.HEAD, 'JF-101,Mug,12.00,24.00,6,6,012345678905,https://example.com/mug.jpg', 'JF-102,Bowl,18,36,4,4,,']), ([], []))
+
+    def test_it_refuses_what_would_make_a_wrong_catalog(self):
+        problems, _ = self.check([self.HEAD, 'JF-101,Mug,24.00,12.00,6,6,,', 'jf-101,Mug again,12,24,,,,', ',No sku,1,2,,,,', 'JF-103,Towel,$8.00,16,,,,'])
+        text = ' '.join(problems)
+        for want in ('wholesale 24.00 is above retail 12.00', 'is also on row 2', 'Row 4 has no SKU', 'is not a plain number'):
+            self.assertIn(want, text)
+        self.assertTrue(any('Unknown heading' in p for p in self.check([self.HEAD + ',Notes', 'A,B,1,2,,,,,x'])[0]))
+
+    def test_it_warns_without_stopping(self):
+        problems, warnings = self.check([self.HEAD, 'JF-101,,12,24,,,12345,http://example.com/a.jpg'])
+        self.assertEqual(problems, [])
+        self.assertEqual(len(warnings), 3)
+
+    def test_the_headings_are_the_ones_the_skill_lists(self):
+        text = (SKILLS / 'catalog-upload' / 'SKILL.md').read_text(encoding='utf-8')
+        table = [l for l in text.splitlines() if l.startswith('| ') and not l.startswith('| ---') and not l.startswith('| Heading')]
+        self.assertEqual([l.split('|')[1].strip() for l in table], products.HEADINGS)
+
+
+class LeadBatches(unittest.TestCase):
+    COLUMNS = {'business': 'Company', 'person': ['Name'], 'email': 'Email', 'phone': 'Phone', 'address': ['Address'], 'website': None}
+    ROWS = [
+        {'Company': 'Pine Golf', 'Name': 'Dana Lee', 'Email': 'dana@pinegolf.example', 'Phone': '555-0101', 'Address': '1 Pine St, Austin, TX 78701'},
+        {'Company': 'pine  golf.', 'Name': 'Sam Roe', 'Email': 'sam@pinegolf.example', 'Phone': '', 'Address': ''},
+        {'Company': '', 'Name': 'No Company', 'Email': 'x@example.com', 'Phone': '', 'Address': ''},
+        {'Company': 'Lakeside Pro Shop', 'Name': '', 'Email': '', 'Phone': '', 'Address': ''},
+        {'Company': '', 'Name': '', 'Email': '', 'Phone': '', 'Address': ''},
+    ]
+
+    def test_one_account_per_business_with_its_people_kept(self):
+        accounts, people, left_out, folded = leads.build(self.ROWS, self.COLUMNS, 'prospect')
+        self.assertEqual(accounts, [
+            {'name': 'Pine Golf', 'kind': 'prospect', 'email': 'dana@pinegolf.example', 'phone': '555-0101', 'address': '1 Pine St, Austin, TX 78701'},
+            {'name': 'Lakeside Pro Shop', 'kind': 'prospect'}])
+        self.assertEqual(people, {'Pine Golf': [{'name': 'Dana Lee', 'email': 'dana@pinegolf.example', 'phone': '555-0101'}, {'name': 'Sam Roe', 'email': 'sam@pinegolf.example'}]})
+        self.assertEqual((left_out, folded), ([(4, 'no business name')], 1))
+
+    def test_a_name_or_an_address_spread_over_columns_is_joined_and_the_brand_goes_on_each(self):
+        cols = {'business': 'Org', 'person': ['First', 'Last'], 'title': 'Title', 'address': ['Street', 'City', 'State']}
+        row = {'Org': 'Harbor Golf', 'First': 'Sam', 'Last': 'Roe', 'Title': 'Buyer', 'Street': '', 'City': 'Savannah', 'State': 'GA'}
+        accounts, people, _, _ = leads.build([row], cols, 'prospect', 'jf')
+        self.assertEqual(accounts, [{'name': 'Harbor Golf', 'kind': 'prospect', 'brandSlug': 'jf', 'address': 'Savannah, GA'}])
+        self.assertEqual(people, {'Harbor Golf': [{'name': 'Sam Roe', 'title': 'Buyer'}]})
+
+    def test_values_are_copied_never_corrected(self):
+        row = {'Company': '  The  Shop ', 'Name': '', 'Email': 'BUYER@Shop.example ', 'Phone': '', 'Address': ''}
+        self.assertEqual(leads.build([row], self.COLUMNS, 'customer')[0], [{'name': 'The  Shop', 'kind': 'customer', 'email': 'BUYER@Shop.example'}])
+
+
 if __name__ == '__main__':
     unittest.main()

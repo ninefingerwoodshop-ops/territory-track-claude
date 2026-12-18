@@ -15,9 +15,18 @@ skills that get your files into it cleanly.
   vendor's own portal: a UPC list to paste into RepSpark, a workbook to import into NuORDER,
   or a clean line list for Elastic, EMUN1 and the rest. It tells you which lines to enter
   by hand and why, and it never submits an order for you.
+- **Catalog upload.** A vendor's price list into your catalog: the workbook as it is, or a
+  PDF read row by row and checked. It adds new products and never changes a price you
+  already have.
+- **Trade show leads.** A badge-scan file or a stack of business cards into clients and
+  prospects, with nobody added twice and a follow-up set.
+- **Weekly territory review.** A short, ranked plan for the week: who to contact and why,
+  with the number behind each one.
+- **Call prep.** What to know about one client before you walk in: the buyer, the last
+  order, what is due and what to pitch.
 
-AI formats these files, and AI can misread a statement. Check the lines in Territory Track
-before you apply them.
+AI does this work, and AI can make mistakes. Check what it reads and suggests in Territory
+Track before you rely on it.
 
 ## Add it to Claude
 
