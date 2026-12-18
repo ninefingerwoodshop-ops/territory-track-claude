@@ -123,8 +123,24 @@ statement that was imported before is left out; say so.
 
 ## 5. Tell the rep
 
-In two or three sentences: the vendor and month, how many lines, the commission total,
-and that it ties to the vendor's printed total. Name the clients the statement names
+Start with one or two sentences: the vendor and month, how many lines, the commission
+total, and that it ties to the vendor's printed total.
+
+Then lay out the detail the way this rep likes it. If the connector can tell you how the
+rep wants statements summarized, ask it for this vendor and follow the answer:
+
+- **by client** (also the way to use when nothing is saved): a total per client, biggest
+  first.
+- **by invoice**: every line, in the vendor's order.
+- **exceptions first**: credits, deductions, clients that could not be matched and
+  anything that does not tie out, then the totals.
+
+Use only figures Territory Track read or you checked. If the rep says how they want
+statements shown ("exceptions first", "always by invoice for this vendor"), save it, for
+that vendor or for all of them as they said, and say you will remember it. Never ask for
+it unprompted, and never treat a saved layout as a reason to save a statement.
+
+Name the clients the statement names
 that Territory Track could not match to a client, and offer to link each to its client
 by the vendor's account number; each link is approved by the rep in Territory Track.
 
