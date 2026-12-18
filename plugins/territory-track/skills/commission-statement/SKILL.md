@@ -36,8 +36,8 @@ Then:
 - **It read, but does not tie to the printed total.** Stop. Tell the rep the difference
   to the cent. Do not reshape the file to make it pass. They import it in Territory
   Track, where it can be reviewed.
-- **It could not be read**: not recognised as a statement, columns that need matching, a
-  scan or a photo with no text. Go to step 2.
+- **It could not be read, or the file could not be sent at all**: not recognised as a
+  statement, columns that need matching, a scan or a photo with no text. Go to step 2.
 
 ## 2. Only if it could not be read: write a clean file
 
@@ -82,7 +82,7 @@ there. Never put your own sum in that row.
 No title rows, no blank rows, no subtotals, no page headings, no notes. One statement per
 file: a file covering two months becomes two files.
 
-## 3. Check the clean file, then send it
+## 3. Check the clean file, then get it in
 
 Run:
 
@@ -95,9 +95,25 @@ total row. If it fails, re-read the vendor's file and fix what you misread. If t
 vendor's own statement does not add up, do NOT adjust a line or the total to make it
 pass. Tell the rep the difference to the cent and stop.
 
-When it passes, send `statement.csv` with a new upload link for the same brand, and read
-back what Territory Track read. It should match your check: the same number of lines and
-the same totals. If it differs, say so and stop.
+When it passes, get the lines into Territory Track one of two ways.
+
+**Send the clean file (the better way).** Use it whenever a file can be sent: you can run
+the upload command, or the rep is willing to choose the file on the link's page. Send
+`statement.csv` with a new upload link for the same brand, and read back what Territory
+Track read. It should match your check: the same number of lines and the same totals. If
+it differs, say so and stop. Then go to step 4.
+
+**Enter the lines directly (only when no file can be sent, and the statement has 25
+lines or fewer).** Start a hand-entered statement for the vendor and enter every line:
+its date, its invoice number, whether it is a sale or a credit, and its commission as a
+positive amount, with the statement's first and last day and the vendor's printed
+commission total. The rep approves the exact lines and total in Territory Track before
+anything is saved. Tell the rep plainly what this way leaves out: the lines carry no
+client and no sales figure, so nothing is filed on a client. Skip step 4; this is its own
+save.
+
+If no file can be sent and the statement has more than 25 lines, give the rep
+`statement.csv` and tell them to import it under Vendor statements, then Import.
 
 ## 4. Save
 
@@ -112,6 +128,6 @@ and that it ties to the vendor's printed total. Name the clients the statement n
 that Territory Track could not match to a client, and offer to link each to its client
 by the vendor's account number; each link is approved by the rep in Territory Track.
 
-If you wrote the clean file yourself, say that AI retyped this statement and AI can
+If you wrote the clean file or entered the lines yourself, say that AI retyped this statement and AI can
 misread one, so they should check the lines against the vendor's file in Territory Track
 before they apply it.
