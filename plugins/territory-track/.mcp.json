@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "territory-track": { "type": "http", "url": "https://www.territorytrack.com/mcp" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "territory-track",
+  "owner": { "name": "Territory Track" },
+  "plugins": [
+    {
+      "name": "territory-track",
+      "source": "./plugins/territory-track",
+      "description": "Territory Track for independent sales reps: the connector to your account, plus skills that get your files into it cleanly."
+    }
+  ]
+}
