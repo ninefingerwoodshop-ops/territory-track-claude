@@ -8,8 +8,8 @@ skills that get your files into it cleanly.
 - **The Territory Track connector.** Sign in once and Claude can read your account and make
   the changes you allow.
 - **Commission statement.** Give Claude a vendor's commission statement (PDF, Excel, CSV or
-  a photo). It lays the lines out as one clean table, checks that they add up to the
-  vendor's printed total, and sends the file to Territory Track. Nothing is saved until you
+  a photo). It sends the file as the vendor made it, and only if Territory Track cannot read it lays the lines out as a clean table, checked against the
+  vendor's printed total. Nothing is saved until you
   approve it in Territory Track, and it is saved as drafts.
 
 AI formats these files, and AI can misread a statement. Check the lines in Territory Track
